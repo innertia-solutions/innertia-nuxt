@@ -63,6 +63,15 @@
   appearance: none;
 }
 
+/* Single-select toggle (HSSelect renders a <button>, text-nowrap): long option labels
+ * overflowed the field. Clip them with an ellipsis; the dropdown keeps the full text.
+ * Multi-select toggles (flex-wrap tags) are left alone. */
+button.innertia-field:not(.flex-wrap) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .innertia-field::placeholder {
   color: var(--field-placeholder);
   opacity: 1;
