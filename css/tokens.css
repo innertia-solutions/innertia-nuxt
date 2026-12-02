@@ -29,7 +29,7 @@
   --radius-avatar:   var(--radius-full);  /* avatares circulares */
 
   /* ─── Fields (controles de formulario) ───────────────────────────────── */
-  --field-height:           2.5rem;
+  --field-height:           2.25rem; /* 36px: same as the h-9 inputs used across products */
   --field-height-sm:        2rem;
   --field-padding-x:        0.875rem;
   --field-border-width:     1px;
