@@ -13,9 +13,18 @@ const props = withDefaults(defineProps<{
   loadError?: boolean | string
   /** Permite volver a "Selecciona…" (blanquear la selección). Default true. */
   clearable?: boolean
+  /**
+   * Buscador dentro del desplegable (se escribe y se filtran las opciones).
+   * Por defecto se activa solo cuando hay muchas opciones (>= SEARCH_THRESHOLD).
+   */
+  searchable?: boolean | null
 }>(), {
   clearable: true,
+  searchable: null,
 })
+
+const SEARCH_THRESHOLD = 8
+const hasSearch = computed(() => props.searchable ?? (props.options?.length ?? 0) >= SEARCH_THRESHOLD)
 
 const emit = defineEmits<{
   'update:modelValue': [value: string | number | null]
@@ -39,6 +48,14 @@ const emptyLabel = computed(() => props.placeholder || 'Selecciona…')
 const hsConfig = computed(() => JSON.stringify({
   placeholder: emptyLabel.value,
   ...(props.clearable ? { optionAllowEmptyOption: true } : {}),
+  ...(hasSearch.value ? {
+    hasSearch: true,
+    searchPlaceholder: 'Buscar…',
+    searchNoResultText: 'Sin resultados',
+    searchNoResultClasses: 'py-2 px-3 text-sm text-muted-foreground',
+    searchWrapperClasses: 'sticky top-0 z-10 p-2 bg-[color:var(--field-dropdown-bg)] border-b border-[color:var(--field-border)]',
+    searchClasses: 'block w-full h-8 rounded-control border border-[color:var(--field-border)] bg-[color:var(--field-bg)] text-sm text-[color:var(--field-text)] px-2.5 focus:outline-hidden focus:border-[color:var(--field-focus-border)]',
+  } : {}),
   dropdownScope: 'window',
   // Flip upwards when there is no room below (otherwise the panel is cut by the viewport).
   dropdownAutoPlacement: true,
