@@ -61,7 +61,10 @@ const hsConfig = computed(() => JSON.stringify({
   dropdownAutoPlacement: true,
   toggleTag: '<button type="button" aria-expanded="false"></button>',
   toggleClasses: 'innertia-field hs-select-disabled:pointer-events-none hs-select-disabled:opacity-50 relative pe-9 flex gap-x-2 items-center text-nowrap cursor-pointer text-start',
-  dropdownClasses: 'z-[10000] w-full max-h-72 py-1 bg-[color:var(--field-dropdown-bg)] border border-[color:var(--field-border)] rounded-control overflow-hidden overflow-y-auto shadow-lg',
+  // Wider than narrow fields (long names wrapped on several lines): min-width beats the inline
+  // width Preline copies from the toggle; capped to the viewport. Start-aligned with the field.
+  dropdownPlacement: 'bottom-left',
+  dropdownClasses: 'z-[10000] w-full min-w-[18rem] max-w-[calc(100vw-2rem)] max-h-72 py-1 bg-[color:var(--field-dropdown-bg)] border border-[color:var(--field-border)] rounded-control overflow-hidden overflow-y-auto shadow-lg',
   optionClasses: 'py-2 px-3 w-full text-sm text-foreground cursor-pointer bg-transparent hover:bg-muted-hover focus:outline-hidden focus:bg-muted-hover',
   optionTemplate: '<div class="flex justify-between items-center w-full"><span data-title></span><span class="hidden hs-selected:block"><svg class="shrink-0 size-3.5 text-blue-600 dark:text-blue-500" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></div>',
 }))
